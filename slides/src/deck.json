@@ -1,0 +1,80 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-29T18:00:00Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "The Box with the Heat — DevFest Kyiv 2026",
+  "cover": "title",
+  "order": [
+    "title",
+    "yup",
+    "scale",
+    "notalone",
+    "demon",
+    "price",
+    "molecules",
+    "box",
+    "wall-open",
+    "wall-ways",
+    "wall-door",
+    "wall-end",
+    "wall-debt",
+    "demon-speed",
+    "heat-limit",
+    "demon-freeze",
+    "demon-slice",
+    "demon-eyes",
+    "heat-open",
+    "cold-touch",
+    "cold-papercuts",
+    "ambition",
+    "heat-pass",
+    "diagnose",
+    "close"
+  ],
+  "sections": {
+    "s1": {
+      "description": "Hook: migrations got cheap, so cost no longer explains why they get stuck.",
+      "start": "title"
+    },
+    "s2": {
+      "description": "Maxwell’s demon, then the box: wall, demon, heat.",
+      "start": "demon"
+    },
+    "s3": {
+      "description": "Wall (intention): opener, problem, learnings 1–2.",
+      "start": "wall-open"
+    },
+    "s4": {
+      "description": "Demon (taste): opener, learnings 3–6.",
+      "start": "demon-speed"
+    },
+    "s5": {
+      "description": "Heat (ambition): opener, the cold corners, learning 7.",
+      "start": "heat-open"
+    },
+    "s6": {
+      "description": "Diagnose: name what’s stuck, then close.",
+      "start": "diagnose"
+    }
+  },
+  "faces": {
+    "commissioner": {
+      "family": "Commissioner",
+      "href": "https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;700;800;900&display=swap"
+    },
+    "source-serif-4": {
+      "family": "Source Serif 4",
+      "href": "https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@1,8..60,400&display=swap"
+    }
+  },
+  "designSystems": []
+}

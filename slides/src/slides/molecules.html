@@ -1,0 +1,19 @@
+<section id="molecules" class="night" data-transition="fade">
+<h2 class="h in" style="--i:0; max-width:1100px">Agents look random. So&#160;do molecules.</h2>
+<div class="col40 fill" style="width:700px; justify-content:flex-end">
+<div class="col in" style="--i:1"><p class="body">Each molecule follows laws.</p><p class="bodyb">Together: a&#160;stable temperature.</p></div>
+<div class="col in" style="--i:3"><p class="body">Each agent follows what pulls at it:&nbsp;<br>nearby files, habits, old guides.</p><p class="bodyb">Together: the codebase’s average.</p></div>
+</div>
+<x-embed style="position:absolute; left:900px; top:536px; width:908px; height:432px"><!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent;overflow:hidden}</style></head><body><canvas id="c"></canvas><script>
+var W=908,H=432,BH=432,c=document.getElementById('c'),d=window.devicePixelRatio||1;c.width=W*d;c.height=H*d;c.style.width=W+'px';c.style.height=H+'px';var x=c.getContext('2d');x.scale(d,d);
+var P=[],t=0;
+function reset(){P=[];for(var i=0;i<80;i++){var a=Math.random()*6.283,s=0.6+Math.random()*2.6;P.push({x:12+Math.random()*(W-24),y:12+Math.random()*(BH-24),vx:Math.cos(a)*s,vy:Math.sin(a)*s})}t=0}
+reset();
+function step(){t++;if(t>1500)reset();
+for(var i=0;i<P.length;i++){var p=P[i];p.x+=p.vx;p.y+=p.vy;if(p.x<8){p.x=8;p.vx*=-1}if(p.x>W-8){p.x=W-8;p.vx*=-1}if(p.y<8){p.y=8;p.vy*=-1}if(p.y>BH-8){p.y=BH-8;p.vy*=-1}}
+x.clearRect(0,0,W,H);x.strokeStyle='#FFFFFF';x.lineWidth=3;x.strokeRect(1.5,1.5,W-3,BH-3);
+x.fillStyle='#BDBDBD';for(var k=0;k<P.length;k++){x.beginPath();x.arc(P[k].x,P[k].y,5,0,6.283);x.fill()}
+requestAnimationFrame(step)}
+step();
+</script></body></html></x-embed>
+</section>

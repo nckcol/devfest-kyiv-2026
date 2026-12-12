@@ -1,0 +1,24 @@
+<section id="price" class="night" data-transition="fade">
+<div class="col40" style="position:absolute; left:112px; top:300px; width:640px; height:520px; justify-content:space-between">
+<p class="capb in" style="--i:0">The catch</p>
+<div class="col40">
+<p class="sub in" style="--i:1">To sort, the demon has&nbsp;<br>to know each&nbsp;molecule.</p><p class="sub shift-demon in" style="--i:4">Order is paid for with&#160;information.</p>
+</div>
+<p class="cap">Landauer 1961 · measured in&#160;the&#160;lab in&#160;2012</p>
+</div>
+<x-embed style="position:absolute; left:835px; top:300px; width:973px; height:520px"><!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent;overflow:hidden}</style></head><body><canvas id="c"></canvas><script>
+var W=973,H=520,c=document.getElementById('c'),d=window.devicePixelRatio||1;c.width=W*d;c.height=H*d;c.style.width=W+'px';c.style.height=H+'px';var x=c.getContext('2d');x.scale(d,d);
+var MX=486,DY=260,P=[],t=0;
+function spawn(){var f=Math.random()<0.5;P.push({x:-10,y:DY+(Math.random()-0.5)*40,v:f?3.6:2.2,f:f,b:false,vy:0,s:0})}
+function step(){t++;if(t%40===0)spawn();
+for(var i=P.length-1;i>=0;i--){var p=P[i];if(p.b){p.x-=p.v;p.y+=p.vy}else{var nx=p.x+p.v;if(p.x<MX-16&&nx>=MX-16){p.s=26;if(!p.f){p.b=true;p.vy=(Math.random()-0.5)*1.6;nx=MX-16}}p.x=nx}if(p.s>0)p.s--;if(p.x>W+10||p.x<-20)P.splice(i,1)}
+x.clearRect(0,0,W,H);
+x.strokeStyle='#FFFFFF';x.lineWidth=8;x.beginPath();x.moveTo(MX,0);x.lineTo(MX,DY-50);x.moveTo(MX,DY+50);x.lineTo(MX,H);x.stroke();
+x.fillStyle='#6F8CFF';x.beginPath();x.moveTo(MX,DY-86);x.lineTo(MX+18,DY-68);x.lineTo(MX,DY-50);x.lineTo(MX-18,DY-68);x.closePath();x.fill();
+for(var k=0;k<P.length;k++){var q=P[k];x.fillStyle=q.f?'#FF3B2F':'#9A9A9A';x.beginPath();x.arc(q.x,q.y,q.f?8:7,0,6.283);x.fill();if(q.s>0){x.globalAlpha=q.s/26;x.strokeStyle='#6F8CFF';x.lineWidth=3;x.beginPath();x.arc(q.x,q.y,17,0,6.283);x.stroke();x.globalAlpha=1}}
+requestAnimationFrame(step)}
+step();
+</script></body></html></x-embed>
+<p class="capb demon" style="position:absolute; left:1345px; top:478px; width:200px">demon</p>
+<p class="cap" style="position:absolute; left:835px; top:836px; width:973px; text-align:center">fast ones pass, slow ones go back</p>
+</section>

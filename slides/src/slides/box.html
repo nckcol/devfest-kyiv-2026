@@ -1,0 +1,25 @@
+<section id="box" class="night" data-transition="fade">
+<h2 class="sub in" style="--i:0">Wall, demon, heat</h2>
+<x-embed style="position:absolute; left:112px; top:272px; width:1000px; height:520px"><!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent;overflow:hidden}</style></head><body><canvas id="c"></canvas><script>
+var W=1000,H=520,c=document.getElementById('c'),d=window.devicePixelRatio||1;c.width=W*d;c.height=H*d;c.style.width=W+'px';c.style.height=H+'px';var x=c.getContext('2d');x.scale(d,d);
+var BH=458,MX=560,D0=180,D1=280,P=[],t=0;
+function reset(){P=[];for(var i=0;i<32;i++){var a=Math.random()*6.283,s=0.8+Math.random()*0.8;P.push({x:20+Math.random()*(MX-40),y:20+Math.random()*(BH-40),vx:Math.cos(a)*s,vy:Math.sin(a)*s})}t=0}
+reset();
+function heat(){return t<200?0.15:(t<300?0.15+(t-200)/100*0.85:1)}
+function merged(){return t<300?0:Math.min(15,Math.floor((t-300)/30))}
+function step(){t++;if(t>1100)reset();var h=heat(),m=merged(),n=32-m*2;
+for(var i=0;i<P.length;i++){var p=P[i];p.x+=p.vx*h*2.4;p.y+=p.vy*h*2.4;if(p.x<10){p.x=10;p.vx*=-1}if(p.x>MX-10){p.x=MX-10;p.vx*=-1}if(p.y<10){p.y=10;p.vy*=-1}if(p.y>BH-10){p.y=BH-10;p.vy*=-1}}
+x.clearRect(0,0,W,H);x.strokeStyle='#FFFFFF';x.lineWidth=4;x.strokeRect(2,2,W-4,BH-2);
+x.lineWidth=8;x.beginPath();x.moveTo(MX,0);x.lineTo(MX,D0);x.moveTo(MX,D1);x.lineTo(MX,BH);x.stroke();
+x.fillStyle='#6F8CFF';x.beginPath();x.moveTo(MX,D0+12);x.lineTo(MX+18,D0+30);x.lineTo(MX,D0+48);x.lineTo(MX-18,D0+30);x.closePath();x.fill();
+x.fillStyle='#9A9A9A';for(var k=0;k<Math.max(0,n);k++){var q=P[k];x.beginPath();x.arc(q.x,q.y,7,0,6.283);x.fill()}
+x.fillStyle='#FFFFFF';for(var j=0;j<m;j++){x.fillRect(640+(j%4)*80,40+Math.floor(j/4)*80,44,44)}
+x.fillStyle='#2E2E2E';x.fillRect(0,494,W,14);x.fillStyle='#FF3B2F';x.fillRect(0,494,W*h,14);
+requestAnimationFrame(step)}
+step();
+</script></body></html></x-embed>
+<div class="col8 in" style="--i:1; position:absolute; left:1232px; top:272px; width:576px"><p class="sub">Wall</p><p class="body">where everything must end up</p></div>
+<div class="col8 in" style="--i:2; position:absolute; left:1232px; top:472px; width:576px"><p class="sub demon">Demon</p><p class="body">what may pass</p></div>
+<div class="col8 in" style="--i:3; position:absolute; left:1232px; top:672px; width:576px"><p class="sub heat">Heat</p><p class="body">so that anything moves</p></div>
+<p class="sub in" style="--i:5; position:absolute; left:112px; top:880px; width:1100px">Order in finite time takes all three.</p>
+</section>

@@ -1,0 +1,33 @@
+<section id="demon" class="night" data-transition="fade">
+<div class="col40" style="position:absolute; left:112px; top:300px; width:640px; height:520px; justify-content:space-between">
+<p class="capb in" style="--i:0">Maxwell’s demon, 1867</p>
+<div class="col40">
+<p class="sub in" style="--i:1">Heat flows from hot to cold. Never back by&#160;itself.</p>
+<p class="sub in" style="--i:3">The demon&nbsp;<br>makes it flow back, <span style="color:#ff3b2f">for&nbsp;free.</span></p>
+</div>
+</div>
+<x-embed style="position:absolute; left:835px; top:300px; width:973px; height:520px"><!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent;overflow:hidden}</style></head><body><canvas id="c"></canvas><script>
+var W=973,H=520,c=document.getElementById('c'),d=window.devicePixelRatio||1;c.width=W*d;c.height=H*d;c.style.width=W+'px';c.style.height=H+'px';var x=c.getContext('2d');x.scale(d,d);
+var MX=486,D0=205,D1=315,P=[],t=0,open=0;
+function reset(){P=[];for(var i=0;i<64;i++){var f=i%2===0,s=f?3.4:1.1,a=Math.random()*6.283;P.push({x:20+Math.random()*(W-40),y:20+Math.random()*(H-40),vx:Math.cos(a)*s,vy:Math.sin(a)*s,f:f})}t=0}
+reset();
+function step(){t++;if(t>1800)reset();
+for(var i=0;i<P.length;i++){var p=P[i],nx=p.x+p.vx,ny=p.y+p.vy;
+if(ny<10||ny>H-10){p.vy*=-1;ny=p.y+p.vy}
+if(nx<10||nx>W-10){p.vx*=-1;nx=p.x+p.vx}
+if((p.x<MX)!==(nx<MX)){var door=ny>D0+8&&ny<D1-8,pass=door&&((p.vx>0&&p.f)||(p.vx<0&&!p.f));if(pass){open=14}else{p.vx*=-1;nx=p.x+p.vx}}
+p.x=nx;p.y=ny}
+if(open>0)open--;
+x.clearRect(0,0,W,H);x.strokeStyle='#FFFFFF';x.lineWidth=3;x.strokeRect(1.5,1.5,W-3,H-3);
+x.beginPath();x.moveTo(MX,0);x.lineTo(MX,D0);x.moveTo(MX,D1);x.lineTo(MX,H);x.stroke();
+if(!open){x.strokeStyle='#5A5A5A';x.beginPath();x.moveTo(MX,D0);x.lineTo(MX,D1);x.stroke()}
+x.fillStyle='#6F8CFF';x.beginPath();x.moveTo(MX,D0-36);x.lineTo(MX+16,D0-20);x.lineTo(MX,D0-4);x.lineTo(MX-16,D0-20);x.closePath();x.fill();
+for(var k=0;k<P.length;k++){var q=P[k];x.fillStyle=q.f?'#FF3B2F':'#9A9A9A';x.beginPath();x.arc(q.x,q.y,q.f?6:5,0,6.283);x.fill()}
+requestAnimationFrame(step)}
+step();
+</script></body></html></x-embed>
+<p class="capb demon" style="position:absolute; left:1345px; top:458px; width:160px">demon</p>
+<p class="capb" style="position:absolute; left:1345px; top:588px; width:160px">door</p>
+<p class="capb nowrap" style="position:absolute; left:1360px; top:840px; width:240px"><span class="heat">fast →</span></p>
+<p class="capb nowrap" style="position:absolute; left:1120px; top:840px; width:180px; text-align:right">← slow</p>
+</section>

@@ -1,0 +1,35 @@
+<section id="yup" data-transition="fade">
+<h2 class="h in" style="--i:0">yup → zod</h2>
+<x-embed style="position:absolute; left:112px; top:276px; width:1040px; height:384px"><!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent;overflow:hidden}</style></head><body><canvas id="c"></canvas><script>
+var W=1040,H=384,c=document.getElementById('c'),d=window.devicePixelRatio||1;c.width=W*d;c.height=H*d;c.style.width=W+'px';c.style.height=H+'px';var x=c.getContext('2d');x.scale(d,d);
+var BH=380,MX=560,D0=150,D1=230,P=[],t=0;
+function reset(){P=[];for(var i=0;i<30;i++){var a=Math.random()*6.283,s=0.9+Math.random()*1.4;P.push({x:20+Math.random()*(MX-40),y:20+Math.random()*(BH-40),vx:Math.cos(a)*s,vy:Math.sin(a)*s})}t=0}
+reset();
+function merged(){return t<260?0:Math.min(10,Math.floor((t-260)/26))}
+function step(){t++;if(t>1000)reset();var m=merged(),n=30-m*2,sp=m<10?1:Math.max(0.1,1-(t-520)/60);
+for(var i=0;i<P.length;i++){var p=P[i];p.x+=p.vx*sp;p.y+=p.vy*sp;if(p.x<10){p.x=10;p.vx*=-1}if(p.x>MX-10){p.x=MX-10;p.vx*=-1}if(p.y<10){p.y=10;p.vy*=-1}if(p.y>BH-10){p.y=BH-10;p.vy*=-1}}
+x.clearRect(0,0,W,H);x.strokeStyle='#111111';x.lineWidth=3;x.strokeRect(1.5,1.5,W-3,BH-3);
+x.beginPath();x.moveTo(MX,0);x.lineTo(MX,D0);x.moveTo(MX,D1);x.lineTo(MX,BH);x.stroke();
+x.fillStyle='#111111';for(var k=0;k<Math.max(0,n);k++){var q=P[k];x.beginPath();x.arc(q.x,q.y,6,0,6.283);x.fill()}
+x.fillStyle='#E22321';for(var j=0;j<m;j++){x.fillRect(612+(j%5)*82,44+Math.floor(j/5)*108,52,52)}
+requestAnimationFrame(step)}
+step();
+</script></body></html></x-embed>
+<div class="col40" style="position:absolute; left:1232px; top:276px; width:576px">
+<div class="col8 in" style="--i:1"><p class="capb">Plan</p><p class="sub">by January</p></div>
+<div class="col8 in" style="--i:3"><p class="capb">Result</p><p class="sub heat">27–30&#160;October</p></div>
+<p class="cap in" style="--i:4">15&nbsp;merge requests,&nbsp;<br>after one message to an agent.</p>
+</div>
+<svg class="fade" aria-label="Weeks from 21 May 2026 to early January: 23 grey weeks of work by hand, the week of 3 September outlined (retro), one red week 27 to 30 October, then nine empty weeks the plan still had" width="1696" height="44" viewBox="0 0 1696 44" style="--i:5; position:absolute; left:112px; top:744px; width:1696px; height:44px">
+<defs><pattern id="yupwk" x="0" y="0" width="51.4" height="44" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#DADADA"/></pattern>
+<pattern id="yupwo" x="0" y="0" width="51.4" height="44" patternUnits="userSpaceOnUse"><rect x="1.5" y="1.5" width="37" height="37" fill="none" stroke="#BDBDBD" stroke-width="3"/></pattern></defs>
+<rect x="0" y="0" width="1182.2" height="44" fill="url(#yupwk)"/>
+<rect x="772.5" y="1.5" width="37" height="37" fill="#DADADA" stroke="#111111" stroke-width="3"/>
+<rect x="1182.2" y="0" width="40" height="40" fill="#E22321"/>
+<rect x="1233.6" y="0" width="462.4" height="44" fill="url(#yupwo)"/>
+</svg>
+<p class="cap nowrap in" style="--i:6; position:absolute; left:112px; top:800px">21&#160;May: work starts</p>
+<p class="cap nowrap in" style="--i:6; position:absolute; left:884px; top:800px">3&#160;Sep: retro</p>
+<p class="capb heat nowrap in" style="--i:6; position:absolute; left:1294px; top:800px; width:514px">27&#160;Oct</p>
+<p class="cap nowrap in" style="--i:6; position:absolute; left:1408px; top:800px; width:400px; text-align:right">January</p>
+</section>
